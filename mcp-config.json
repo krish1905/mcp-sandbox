@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "sandbox": {
+      "command": "node",
+      "args": ["./mcp-server/dist/index.js"],
+      "env": {
+        "TASKS_DIR": "./tasks",
+        "SANDBOX_IMAGE": "mcp-sandbox:latest"
+      }
+    }
+  }
+}
+
+
