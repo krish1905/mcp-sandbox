@@ -1,0 +1,24 @@
+{
+  "id": "data-cleanup",
+  "name": "Data Cleanup and Validation",
+  "description": "You are a data analyst tasked with cleaning and validating a customer dataset.\n\n## Background\nThe company has received a spreadsheet of customer data from a partner, but it contains errors and inconsistencies that need to be fixed before it can be imported into the CRM system.\n\n## Your Task\n1. Open the provided `customers.ods` spreadsheet\n2. The spreadsheet contains customer records with the following columns:\n   - A: Customer ID\n   - B: Name\n   - C: Email\n   - D: Phone\n   - E: Status (should be 'active' or 'inactive')\n\n3. Clean the data:\n   - **Column E (Status)**: Standardize values to lowercase ('active' or 'inactive')\n   - **Column F (Valid Email)**: Add a formula to check if email contains '@'\n   - **Column G (Valid Phone)**: Add a formula to check if phone has exactly 10 digits\n\n4. Add summary statistics in row 1 (header row is row 1, data starts at row 2):\n   - **Cell I2**: Count of active customers\n   - **Cell I3**: Count of inactive customers  \n   - **Cell I4**: Count of valid emails (where F column shows TRUE)\n   - **Cell I5**: Count of valid phones (where G column shows TRUE)\n\n## Requirements\n- Use formulas for validation columns (F and G)\n- Use COUNTIF for the summary statistics\n- Save the file when complete",
+  "timeoutSeconds": 300,
+  "startingFiles": ["customers.ods"],
+  "expectedOutputs": ["customers.ods"],
+  "grading": {
+    "type": "spreadsheet_comparison",
+    "tolerance": 0,
+    "checkFormulas": true,
+    "cellsToCheck": ["F2", "F3", "G2", "G3", "I2", "I3", "I4", "I5"],
+    "partialCredit": true
+  },
+  "hints": [
+    "Use ISNUMBER(SEARCH(\"@\", cell)) to check for @ in email",
+    "Use LEN to check phone number length",
+    "COUNTIF can count cells matching a condition"
+  ],
+  "difficulty": "easy",
+  "tags": ["spreadsheet", "data-cleaning", "validation", "formulas"]
+}
+
+

@@ -1,0 +1,24 @@
+{
+  "id": "banking-reserve",
+  "name": "Banking Reserve Calculation",
+  "description": "You are a financial analyst at a regional bank. Your task is to calculate the required cash reserves based on the provided cash flow data.\n\n## Background\nBanks are required to maintain adequate cash reserves to meet regulatory requirements. The reserve amount depends on the projected cash flows and must be calculated using a specific methodology.\n\n## Your Task\n1. Open the provided `cash_flows.ods` spreadsheet\n2. The spreadsheet contains 100 rows of monthly cash flow projections in column B (B2:B101)\n3. Calculate the following in the specified cells:\n   - **Cell D2**: Sum of all positive cash flows (inflows)\n   - **Cell D3**: Sum of all negative cash flows (outflows) - should be negative\n   - **Cell D4**: Net cash flow (D2 + D3)\n   - **Cell D5**: Average monthly cash flow (average of B2:B101)\n   - **Cell D6**: Required reserve (15% of the absolute value of total outflows)\n   - **Cell D7**: Reserve ratio (D6 / D2) formatted as a decimal\n\n## Requirements\n- Use formulas, not hardcoded values\n- Use SUMIF for separating positive/negative flows\n- Round the reserve ratio to 4 decimal places\n- Save the file when complete\n\n## Hints\n- SUMIF(range, \">0\") sums only positive values\n- SUMIF(range, \"<0\") sums only negative values\n- Use ABS() to get absolute value\n- Use ROUND(value, 4) for rounding",
+  "timeoutSeconds": 300,
+  "startingFiles": ["cash_flows.ods"],
+  "expectedOutputs": ["cash_flows.ods"],
+  "grading": {
+    "type": "spreadsheet_comparison",
+    "tolerance": 0.01,
+    "checkFormulas": true,
+    "cellsToCheck": ["D2", "D3", "D4", "D5", "D6", "D7"],
+    "partialCredit": true
+  },
+  "hints": [
+    "Start by exploring the data in column B",
+    "Use SUMIF to separate positive and negative cash flows",
+    "The reserve is 15% of the absolute value of outflows"
+  ],
+  "difficulty": "medium",
+  "tags": ["spreadsheet", "finance", "formulas", "SUMIF"]
+}
+
+
